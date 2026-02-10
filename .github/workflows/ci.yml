@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - main
-
   pull_request:
+
+permissions:
+  contents: write   # 🔥 IMPORTANT
 
 jobs:
   build-test-deploy:
@@ -13,28 +15,28 @@ jobs:
 
     steps:
 
-      - name: Checkout repo
-        uses: actions/checkout@v4
+    - name: Checkout repo
+      uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
 
-      - name: Install dependencies
-        run: |
-          if [ -f package.json ]; then
-            npm install
-          fi
+    - name: Install dependencies
+      run: |
+        if [ -f package.json ]; then
+          npm install
+        fi
 
-      - name: Run tests
-        run: |
-          if [ -f package.json ]; then
-            npm test || true
-          fi
+    - name: Run tests
+      run: |
+        if [ -f package.json ]; then
+          npm test || true
+        fi
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: .
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: .
