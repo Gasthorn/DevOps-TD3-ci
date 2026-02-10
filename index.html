@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Page TD3</title>
+</head>
+<body>
+
+<h1>Page interactive simple</h1>
+
+<p id="message">Cliquez sur le bouton pour changer ce texte.</p>
+
+<button onclick="changerTexte()">Cliquer ici</button>
+
+<script>
+    function changerTexte() {
+        document.getElementById("message").textContent = "Le texte a été changé grâce à JavaScript !";
+    }
+</script>
+
+</body>
+</html>
